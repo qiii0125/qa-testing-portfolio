@@ -1,0 +1,329 @@
+{
+  "info": {
+    "_postman_id": "c7b8a3f0-9b4a-4b4e-8f1c-2e14c2f89d91",
+    "name": "Bitcoin-API-NodeJS QA Test Suite",
+    "description": "Automated API test suite for github.com/qiii0125/Bitcoin-API-NodeJS covering auth (401/403), positive search (200), validation (400), not found (404), and method handling (405 vs 404).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "kripto-uts-123",
+      "type": "string"
+    },
+    {
+      "key": "validDate",
+      "value": "2024-01-01",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "TC-API-01 | Missing x-api-key Header (Expect 401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 401 Unauthorized', function () {",
+              "    pm.response.to.have.status(401);",
+              "});",
+              "pm.test('Error payload matches contract', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.status).to.eql('error');",
+              "    pm.expect(json.pesan).to.include('401');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/crypto",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "crypto"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tanggal\": \"{{validDate}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-02 | Invalid x-api-key Header (Expect 403)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 403 Forbidden', function () {",
+              "    pm.response.to.have.status(403);",
+              "});",
+              "pm.test('Error payload indicates invalid API key', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.status).to.eql('error');",
+              "    pm.expect(json.pesan).to.include('403');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "invalid-api-key"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/crypto",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "crypto"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tanggal\": \"{{validDate}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-03 | Valid Search POST /api/crypto (Expect 200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response contains pencarian and non-empty data array', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.status).to.eql('sukses');",
+              "    pm.expect(json.pencarian.koin).to.eql('BTC');",
+              "    pm.expect(json.data).to.be.an('array').that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/crypto",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "crypto"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tanggal\": \"{{validDate}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-04 | Missing tanggal Parameter (Expect 400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 400 Bad Request', function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "pm.test('Response warns about missing tanggal parameter', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.status).to.eql('error');",
+              "    pm.expect(json.pesan).to.include('tanggal');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/crypto",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "crypto"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-05 | Non-existent Date Lookup (Expect 404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 404 Not Found', function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "pm.test('Response status is gagal', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.status).to.eql('gagal');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/crypto",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "crypto"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tanggal\": \"1999-01-01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-06 | Unsupported GET Method (Expect 405 per README, BUG-API-01)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Contract expects 405 Method Not Allowed (fails with 404 until BUG-API-01 is fixed)', function () {",
+              "    pm.response.to.have.status(405);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/crypto",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "crypto"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
