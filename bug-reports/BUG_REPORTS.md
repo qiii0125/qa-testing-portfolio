@@ -21,49 +21,49 @@ Seluruh bug di bawah ini merupakan temuan nyata dari inspeksi kode sumber dan al
 - **Root Cause & Rekomendasi:** Dokumentasi belum diperbarui setelah refactor port/dataset. Sinkronkan README.md dengan index.js.
 
 ## BUG-SEC-01 — Marker Git merge conflict tertinggal di requirements.txt sehingga instalasi gagal
-- **Project:** `LLM-Security-Flask` | **Severity:** `High` | **Priority:** `High` | **Status:** `Open`
+- **Project:** `LLM-Security-Flask` | **Severity:** `High` | **Priority:** `High` | **Status:** `Fixed & Verified`
 - **Environment:** Python 3.x / pip install -r requirements.txt
 - **Steps to Reproduce:**
   1. Clone repository https://github.com/qiii0125/LLM-Security-Flask.<br>2. Jalankan perintah 'pip install -r requirements.txt'.
 - **Expected Result:** Seluruh dependensi (Flask, requests, markupsafe, flask-limiter) terpasang tanpa error.
-- **Actual Result:** File requirements.txt masih berisi marker conflict Git (<<<<<<<, =======, >>>>>>>) sehingga pip gagal melakukan instalasi.
-- **Root Cause & Rekomendasi:** Merge conflict tidak diselesaikan sebelum commit. Bersihkan marker dan sisakan daftar paket valid beserta versinya.
+- **Actual Result:** Sebelum perbaikan, file requirements.txt berisi marker conflict Git (<<<<<<<, =======, >>>>>>>) sehingga pip gagal melakukan instalasi.
+- **Root Cause & Rekomendasi:** Merge conflict tidak diselesaikan sebelum commit. Telah diperbaiki dan diverifikasi pada commit 9e8678d (paket modular + 15/15 automated tests + CI).
 
 ## BUG-SEC-02 — Ketidaksesuaian port README (5000 vs 5005), debug=True aktif, dan komentar num_predict
-- **Project:** `LLM-Security-Flask` | **Severity:** `Medium` | **Priority:** `Medium` | **Status:** `Open`
+- **Project:** `LLM-Security-Flask` | **Severity:** `Medium` | **Priority:** `Medium` | **Status:** `Fixed & Verified`
 - **Environment:** app.py & README.md
 - **Steps to Reproduce:**
   1. Buka README.md bagian cara menjalankan aplikasi (tertera 127.0.0.1:5000).<br>2. Periksa app.py pada app.run() dan payload options Ollama.
 - **Expected Result:** README mengarah ke port 5005, debug=False pada konfigurasi aman, dan komentar token sesuai nilai config.
-- **Actual Result:** app.py berjalan di port 5005 dengan debug=True (berisiko mengekspos Werkzeug debugger), sementara komentar menyebut 150 token padahal num_predict=1000.
-- **Root Cause & Rekomendasi:** Perbarui README.md ke port 5005, matikan debug=True lewat env var, dan samakan komentar dengan nilai num_predict.
+- **Actual Result:** Sebelum perbaikan, app.py memakai port 5005 dengan debug=True sementara README menulis port 5000.
+- **Root Cause & Rekomendasi:** Telah diperbaiki pada commit 9e8678d: konfigurasi dipisah ke app/config.py (debug=False default), README disinkronkan, dan terverifikasi 15/15 unit/route tests.
 
 ## BUG-WEB-01 — Route GET /helmcraft/{id} memicu BadMethodCallException karena show() belum ada
-- **Project:** `Project_MK_Framework_HelmCraft` | **Severity:** `High` | **Priority:** `High` | **Status:** `Open`
+- **Project:** `Project_MK_Framework_HelmCraft` | **Severity:** `High` | **Priority:** `High` | **Status:** `Fixed & Verified`
 - **Environment:** Laravel 12 (routes/web.php & PesananController.php)
 - **Steps to Reproduce:**
   1. Jalankan aplikasi Laravel HelmCraft.<br>2. Akses URL GET /helmcraft/1.
 - **Expected Result:** Menampilkan halaman detail pesanan atau mengembalikan HTTP 404/405 dengan rapi.
-- **Actual Result:** Laravel melempar BadMethodCallException: Method App\Http\Controllers\PesananController::show does not exist.
-- **Root Cause & Rekomendasi:** routes/web.php memakai Route::resource() penuh sementara show() tidak ditulis. Implementasikan show() atau batasi dengan ->except(['show']).
+- **Actual Result:** Sebelum perbaikan, Laravel melempar BadMethodCallException karena Route::resource() penuh sementara PesananController::show() belum ada.
+- **Root Cause & Rekomendasi:** Telah diperbaiki pada commit 8d995f8 dengan ->except(['show']) pada web route serta endpoint JSON /api/pesanan/{id}; terverifikasi 13/13 PHPUnit tests.
 
 ## BUG-WEB-02 — Null-dereference crash saat mengakses edit/update/destroy dengan ID tidak ditemukan
-- **Project:** `Project_MK_Framework_HelmCraft` | **Severity:** `High` | **Priority:** `High` | **Status:** `Open`
+- **Project:** `Project_MK_Framework_HelmCraft` | **Severity:** `High` | **Priority:** `High` | **Status:** `Fixed & Verified`
 - **Environment:** PesananController.php (edit, update, destroy)
 - **Steps to Reproduce:**
   1. Buka GET /helmcraft/999999/edit atau kirim DELETE /helmcraft/999999 untuk ID yang tidak ada di DB.
 - **Expected Result:** Aplikasi mengembalikan HTTP 404 Not Found atau redirect dengan pesan 'Data tidak ditemukan'.
-- **Actual Result:** Aplikasi crash (Attempt to read property on null) karena hasil query first()/find() langsung diakses tanpa null check.
-- **Root Cause & Rekomendasi:** Gunakan findOrFail($id) atau tambahkan pengecekan if (!$d) return abort(404) sebelum mengakses properti model.
+- **Actual Result:** Sebelum perbaikan, aplikasi crash (Attempt to read property on null) karena hasil query diakses tanpa null check.
+- **Root Cause & Rekomendasi:** Telah diperbaiki pada commit 8d995f8 menggunakan Pesanan::findOrFail($id) di seluruh endpoint dan terverifikasi lewat PHPUnit test.
 
 ## BUG-WEB-03 — Tidak ada validasi server-side & MIME/size upload foto_helm serta tanpa DB transaction
-- **Project:** `Project_MK_Framework_HelmCraft` | **Severity:** `Critical` | **Priority:** `High` | **Status:** `Open`
+- **Project:** `Project_MK_Framework_HelmCraft` | **Severity:** `Critical` | **Priority:** `High` | **Status:** `Fixed & Verified`
 - **Environment:** PesananController.php (store & update)
 - **Steps to Reproduce:**
   1. Kirim POST /helmcraft dengan field wajib kosong atau nilai biaya negatif/teks.<br>2. Upload file non-gambar (misal .php/.txt) pada input foto_helm.
 - **Expected Result:** Server menolak input dengan HTTP 422 dan hanya mengizinkan gambar (jpg/png/webp) dengan batas ukuran aman.
-- **Actual Result:** store() dan update() langsung menyimpan input dan memindahkan file upload ke public/uploads tanpa $request->validate() maupun DB::transaction().
-- **Root Cause & Rekomendasi:** Tambahkan $request->validate() (termasuk rules image|mimes:jpg,jpeg,png|max:2048), simpan file ke storage non-eksekusi, dan bungkus mutasi dengan DB::transaction().
+- **Actual Result:** Sebelum perbaikan, store() dan update() menerima input serta menyimpan file upload langsung ke public/uploads tanpa $request->validate().
+- **Root Cause & Rekomendasi:** Telah diperbaiki pada commit 8d995f8 via StorePesananRequest & UpdatePesananRequest serta sanitasi UUID pada nama file upload; lolos 13/13 PHPUnit tests (76 assertions).
 
 ## BUG-UI-01 — Handler dropdown bahasa (#pilih) ter-comment dan tautan #FAQ kehilangan atribut key
 - **Project:** `Ailox.cloud` | **Severity:** `High` | **Priority:** `High` | **Status:** `Open`

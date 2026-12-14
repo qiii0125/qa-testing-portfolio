@@ -1,11 +1,11 @@
 # QA Testing Portfolio — Fadhli Shidqi Wiratama
 
-Portofolio Quality Assurance ini berisi dokumentasi pengujian nyata (*Test Plan*, *Test Case Matrix*, *Bug Reports*, *Postman Collection*, dan *Playwright E2E Suite*) yang disusun berdasarkan audit kode sumber dan perilaku aktual dari **4 proyek nyata** di GitHub [`github.com/qiii0125`](https://github.com/qiii0125).
+Portofolio Quality Assurance ini berisi dokumentasi pengujian nyata (*Test Plan*, *Test Case Matrix*, *Bug Reports*, *Postman Collection*, dan *Playwright E2E Suite*) yang disusun berdasarkan audit kode sumber, *retesting*, dan verifikasi automated tests dari **4 proyek nyata** di GitHub [`github.com/qiii0125`](https://github.com/qiii0125).
 
 ## Ringkasan Metrik Pengujian
 - **Total Applications Under Test (AUT):** 4 proyek (REST API, AI/Web Security, Fullstack Laravel, Static SPA)
-- **Total Test Cases:** **26** skenario (17 Pass / 9 Fail terverifikasi kode)
-- **Total Bug Reports:** **9** temuan nyata (1 Critical, 5 High, 2 Medium, 1 Low)
+- **Total Test Cases:** **26** skenario (22 Pass / 4 Fail setelah retesting perbaikan)
+- **Total Bug Reports:** **9** temuan nyata (**5 Fixed & Verified**, **4 Open** — 1 Critical, 5 High, 2 Medium, 1 Low)
 - **API Automation:** Postman Collection v2.1.0 dengan 6 skenario & assertion script (`pm.test`)
 - **UI & E2E Automation:** Playwright TypeScript suite untuk live site `Ailox.cloud` (Desktop & Mobile)
 
@@ -14,8 +14,8 @@ Portofolio Quality Assurance ini berisi dokumentasi pengujian nyata (*Test Plan*
 | Proyek (AUT) | Tech Stack | Fokus Pengujian | Test Cases | Bugs |
 | :--- | :--- | :--- | :---: | :---: |
 | [Bitcoin-API-NodeJS](https://github.com/qiii0125/Bitcoin-API-NodeJS) | Node.js, Express 5, csv-parser, Postman | API & Negative Testing | 7 (5 Pass / 2 Fail) | 2 |
-| [LLM-Security-Flask](https://github.com/qiii0125/LLM-Security-Flask) | Python, Flask, Flask-Limiter, Ollama (qwen3:8b) | Security, WAF & Load Testing | 6 (4 Pass / 2 Fail) | 2 |
-| [Project_MK_Framework_HelmCraft](https://github.com/qiii0125/Project_MK_Framework_HelmCraft) | PHP 8.2, Laravel 12, MySQL, Blade | Functional, CRUD & Edge-Case Testing | 7 (4 Pass / 3 Fail) | 3 |
+| [LLM-Security-Flask](https://github.com/qiii0125/LLM-Security-Flask) | Python, Flask, Flask-Limiter, Ollama (qwen3:8b) | Security, WAF & Load Testing | 6 (6 Pass / 0 Fail) | 2 |
+| [Project_MK_Framework_HelmCraft](https://github.com/qiii0125/Project_MK_Framework_HelmCraft) | PHP 8.2, Laravel 12, MySQL, Blade | Functional, CRUD & Edge-Case Testing | 7 (7 Pass / 0 Fail) | 3 |
 | [Ailox.cloud](https://github.com/qiii0125/Ailox.cloud) | HTML5, Tailwind CSS, jQuery, Peekobot JS | UI, Responsive & E2E Testing | 6 (4 Pass / 2 Fail) | 2 |
 
 ## Struktur Artefak

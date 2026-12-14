@@ -1,6 +1,6 @@
 # Test Cases Matrix (26 Skenario)
 
-Total: **26 Test Cases** — **17 Pass**, **9 Fail** (berdasarkan verifikasi kode & perilaku aktual).
+Total: **26 Test Cases** — **22 Pass**, **4 Fail** (berdasarkan verifikasi kode & perilaku aktual).
 
 ## Bitcoin-API-NodeJS (7 Test Cases)
 
@@ -22,8 +22,8 @@ Total: **26 Test Cases** — **17 Pass**, **9 Fail** (berdasarkan verifikasi kod
 | TC-SEC-02 | Output Guard & XSS | Security / Sanitization | Critical | Cegah Stored/Reflected XSS dan kebocoran flag rahasia pada respons | **Pass** | - |
 | TC-SEC-03 | Input Validation | Boundary / Security | High | Input melebihi batas 300 karakter ditolak dengan HTTP 400 | **Pass** | - |
 | TC-SEC-04 | Rate Limiter / DoS | Security / Load | High | Uji beban multithreaded (attack.py) memicu HTTP 429 setelah 3 request/menit | **Pass** | - |
-| TC-SEC-05 | Environment Setup | Smoke / Build | High | Instalasi dependensi bersih menggunakan pip install -r requirements.txt | **Fail** | BUG-SEC-01 |
-| TC-SEC-06 | Config & Documentation | Security / Config | Medium | Konsistensi port server, mode debug, dan komentar limit token | **Fail** | BUG-SEC-02 |
+| TC-SEC-05 | Environment Setup | Smoke / Build | High | Instalasi dependensi bersih menggunakan pip install -r requirements.txt | **Pass** | BUG-SEC-01 |
+| TC-SEC-06 | Config & Documentation | Security / Config | Medium | Konsistensi port server, mode debug, dan komentar limit token | **Pass** | BUG-SEC-02 |
 
 ## Project_MK_Framework_HelmCraft (7 Test Cases)
 
@@ -33,9 +33,9 @@ Total: **26 Test Cases** — **17 Pass**, **9 Fail** (berdasarkan verifikasi kod
 | TC-WEB-02 | Search Feature | Positive / Functional | Medium | Pencarian pesanan berdasarkan nama pelanggan, merk helm, atau warna | **Pass** | - |
 | TC-WEB-03 | Create Order | Positive / E2E | High | Tambah pesanan baru dengan foto helm valid tersimpan dengan status Antri | **Pass** | - |
 | TC-WEB-04 | Update Order | Positive / Regression | High | Update status pengerjaan ke Selesai memperbarui total pendapatan | **Pass** | - |
-| TC-WEB-05 | Order Detail Route | Negative / Routing | High | Akses route detail GET /helmcraft/{id} yang terdaftar di Route::resource | **Fail** | BUG-WEB-01 |
-| TC-WEB-06 | Error Handling | Negative / Edge-Case | High | Akses edit, update, atau delete dengan ID pesanan tidak ditemukan | **Fail** | BUG-WEB-02 |
-| TC-WEB-07 | Validation & File Upload | Negative / Security | Critical | Validasi server-side input wajib dan tipe file upload foto_helm | **Fail** | BUG-WEB-03 |
+| TC-WEB-05 | Order Detail Route | Negative / Routing | High | Akses route detail GET /helmcraft/{id} yang terdaftar di Route::resource | **Pass** | BUG-WEB-01 |
+| TC-WEB-06 | Error Handling | Negative / Edge-Case | High | Akses edit, update, atau delete dengan ID pesanan tidak ditemukan | **Pass** | BUG-WEB-02 |
+| TC-WEB-07 | Validation & File Upload | Negative / Security | Critical | Validasi server-side input wajib dan tipe file upload foto_helm | **Pass** | BUG-WEB-03 |
 
 ## Ailox.cloud (6 Test Cases)
 
